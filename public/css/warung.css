@@ -1,0 +1,116 @@
+@font-face{font-family:'Lilita One';src:url(../fonts/lilita-one.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Nunito;src:url(../fonts/nunito.woff2) format('woff2');font-weight:200 1000;font-display:swap}
+:root{color-scheme:light;--tinta:#3b1220;--kuning:#ffc52e;--kuning-muda:#ffd65c;--merah:#d92b23;--hijau:#3fc463;--putih:#fffdf8;--garis:3px solid var(--tinta)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--merah);color:var(--tinta);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.harga,.merek{font-family:'Lilita One','Arial Rounded MT Bold',sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+img,svg{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #1457d9;outline-offset:3px}
+
+.atas{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(5vw,16px);background:var(--putih);border-bottom:var(--garis)}
+.merek{font-size:22px;text-decoration:none}
+.merek span{color:var(--merah)}
+.atas nav{display:flex;gap:4px;flex:none}
+.atas nav a{padding:10px 14px;border-radius:99px;text-decoration:none;font-weight:800}
+.atas nav a:hover{background:#ffeebb}
+.atas nav a[aria-current]{background:var(--kuning)}
+
+.tombol{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:var(--garis);border-radius:16px;box-shadow:0 5px 0 var(--tinta);font-weight:900;text-decoration:none;cursor:pointer;transition:transform .1s,box-shadow .1s}
+.tombol:hover{transform:translateY(1px);box-shadow:0 4px 0 var(--tinta)}
+.tombol:active{transform:translateY(5px);box-shadow:none}
+.tombol:disabled{opacity:.65;cursor:wait}
+.merah{background:var(--merah);color:#fff}.kuning{background:var(--kuning)}.hijau{background:var(--hijau)}
+.penuh{width:100%}
+
+.pembuka{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:24px;padding:28px max(5vw,16px) 0;background:repeating-conic-gradient(from 0deg at 72% 62%,var(--kuning) 0 9deg,var(--kuning-muda) 9deg 18deg)}
+.kata h1{font-size:clamp(42px,6.6vw,88px);line-height:.98}
+.kata p{font-size:clamp(17px,1.6vw,21px);font-weight:700;max-width:32ch;margin:18px 0 24px}
+.adegan{justify-self:center;width:100%;max-width:600px}
+.kipas{transform-origin:400px 352px;animation:kipas .7s ease-in-out infinite alternate}
+@keyframes kipas{from{transform:rotate(-3deg)}to{transform:rotate(7deg)}}
+
+.menu{background:var(--merah);padding:clamp(32px,5vw,64px) max(5vw,16px) clamp(48px,6vw,88px);border-top:var(--garis)}
+.menu h2{color:#fff;font-size:clamp(34px,4.4vw,52px);margin-bottom:22px}
+.kartu-kartu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;max-width:1080px}
+.kartu{display:flex;flex-direction:column;background:var(--putih);border:4px solid var(--tinta);border-radius:26px;overflow:hidden;box-shadow:0 8px 0 var(--tinta);max-width:540px}
+.kartu img{width:100%;aspect-ratio:480/340;object-fit:cover;border-bottom:4px solid var(--tinta)}
+.kartu .isi{display:flex;flex-direction:column;flex:1;padding:18px 20px 22px}
+.kartu h3{font-size:30px}
+.kartu p{margin:4px 0 0}
+.bawah{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px}
+.harga{font-size:32px;color:var(--merah)}
+.jumlah{display:flex;align-items:center;border:var(--garis);border-radius:16px;background:#fff;overflow:hidden}
+.jumlah button{width:46px;height:46px;border:0;background:var(--kuning);font-size:24px;font-weight:900;line-height:1;cursor:pointer}
+.jumlah button:hover{background:var(--kuning-muda)}
+.jumlah button:focus-visible{outline-offset:-4px}
+.jumlah output{min-width:44px;text-align:center;font-weight:900}
+.kosong{color:#fff}
+
+.bilah{position:fixed;inset:auto 0 0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(5vw,16px) calc(16px + env(safe-area-inset-bottom,0px));background:var(--tinta);color:#fff}
+.bilah span{display:flex;flex-direction:column;line-height:1.25}
+#bilah-total{font-size:21px;font-weight:900}
+.bilah .tombol{color:var(--tinta);box-shadow:none}
+.ada-bilah footer{padding-bottom:120px}
+
+dialog{width:min(460px,100%);max-width:none;height:100dvh;max-height:none;margin:0 0 0 auto;padding:22px 22px 28px;border:0;border-left:4px solid var(--tinta);background:var(--putih);color:inherit}
+dialog::backdrop{background:#3b1220b3}
+.kepala{display:flex;justify-content:space-between;align-items:center}
+.kepala h2{font-size:34px}
+.tutup{width:46px;height:46px;border:0;border-radius:50%;background:#ffeebb;font-size:28px;line-height:1;cursor:pointer}
+dialog ul,.struk ul{list-style:none;margin:16px 0 0;padding:0}
+dialog li,.struk li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 0;border-bottom:2px dashed #d9bfa8}
+dialog li span,.struk li span{flex:1 1 110px;font-weight:800}
+dialog li b{min-width:92px;text-align:right}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 18px;font-weight:800}
+.total strong{font:400 32px/1 'Lilita One',sans-serif;color:var(--merah)}
+label{display:block;margin:12px 0 5px;font-weight:800}
+input:not([type=checkbox]):not([type=file]),textarea,select{width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--tinta);border-radius:12px;background:#fff;font-size:17px}
+textarea{resize:vertical;display:block}
+dialog .penuh{margin-top:20px}
+.kecil{font-size:15px;margin:16px 0 0}
+.galat{margin:12px 0 0;padding:10px 14px;border:2px solid var(--merah);border-radius:12px;background:#ffe5e0;font-weight:800}
+
+.polos{background:var(--kuning)}
+.struk{width:min(500px,calc(100% - 32px));margin:clamp(24px,5vw,56px) auto;padding:28px clamp(18px,4vw,34px);background:var(--putih);border:4px solid var(--tinta);border-radius:26px;box-shadow:0 8px 0 var(--tinta)}
+.struk h1{font-size:36px}
+
+.kontak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:clamp(24px,4vw,56px);padding:clamp(28px,4vw,56px) max(5vw,16px);background:var(--kuning)}
+.kontak h1{font-size:clamp(40px,5.4vw,70px)}
+.kontak address{font-style:normal;font-size:19px;text-wrap:balance;max-width:40ch;margin:16px 0 0}
+.aksi{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.gambar{border:4px solid var(--tinta);border-radius:26px;overflow:hidden;box-shadow:0 8px 0 var(--tinta)}
+.lokasi-gambar{width:100%}
+.pin{animation:pin 1.1s ease-in-out infinite alternate}
+@keyframes pin{to{transform:translateY(-10px)}}
+.peta{padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(40px,5vw,72px);border-top:var(--garis)}
+.peta h2{color:#fff;font-size:clamp(30px,3.6vw,44px);margin-bottom:18px}
+.peta iframe{display:block;width:100%;height:clamp(320px,46vw,480px);border:4px solid var(--tinta);border-radius:26px;background:#cfeef9}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;padding:28px max(5vw,16px) 32px;background:var(--tinta);color:#fff;font-size:16px}
+footer p{margin:4px 0 0;max-width:52ch}
+footer strong{font:400 22px 'Lilita One',sans-serif}
+footer a{display:inline-block;padding:10px 0;margin-right:22px}
+
+@media(max-width:760px){
+  .pembuka,.kontak{grid-template-columns:minmax(0,1fr)}
+  .pembuka{padding-top:24px;gap:8px}
+  .kata p{margin:12px 0 18px}
+  .adegan{max-width:440px}
+}
+@media(max-width:480px){
+  .merek{font-size:18px}
+  .merek span{display:block}
+  .atas nav a{padding:10px 12px}
+  dialog{border-left:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.centang{display:flex;align-items:center;gap:10px;min-height:44px}
+.centang input{width:22px;height:22px;accent-color:var(--merah)}
+.struk form .penuh{margin-top:14px}
+dialog li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px}
+dialog li b{grid-row:2;text-align:left;color:var(--merah)}
+dialog li .jumlah{grid-row:1/3;grid-column:2}

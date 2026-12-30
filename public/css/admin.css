@@ -1,0 +1,62 @@
+.admin{background:#fff3d1}
+.admin main{max-width:1180px;margin:auto;padding:28px max(3vw,16px) 64px}
+.admin h1{font-size:clamp(32px,4vw,44px);margin-bottom:18px}
+.admin h2{font-size:25px}
+.atas nav form{margin:0}
+.atas nav button{padding:10px 14px;border:0;border-radius:99px;background:none;font-weight:800;cursor:pointer}
+.atas nav button:hover{background:#ffeebb}
+.panel{background:var(--putih);border:var(--garis);border-radius:20px;padding:20px;margin:0}
+.panel p{margin:10px 0}
+.sukses{margin:0 0 18px;padding:12px 16px;border:2px solid var(--tinta);border-radius:12px;background:#c9f2d3;font-weight:800}
+.galat{margin:0 0 18px}
+.saring,.judul-baris{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.saring form{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.saring label{margin:0}
+.saring input[type=date]{width:auto}
+.cepat{display:flex;flex-wrap:wrap;gap:6px}
+.cepat a{padding:9px 15px;border:2px solid var(--tinta);border-radius:99px;background:#fff;text-decoration:none;font-weight:800}
+.cepat a[aria-current]{background:var(--tinta);color:#fff}
+.angka{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin:0 0 16px}
+.angka div{padding:16px 20px;border:var(--garis);border-radius:20px;background:var(--putih)}
+.angka .utama{background:var(--kuning)}
+.angka dt{font-weight:800}
+.angka dd{margin:2px 0 0;font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1.1}
+.dua{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.puncak{font-size:15px}
+.gulir{overflow-x:auto}
+.batang{display:flex;gap:2px;height:210px;padding-bottom:28px}
+.hari{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center;border-bottom:2px solid #cdb9a4;outline-offset:-3px}
+.hari i{width:100%;max-width:24px;background:var(--merah);border-radius:4px 4px 0 0}
+.hari:hover{background:#ffeebb}
+.hari small{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px}
+.hari:first-child small{left:0;transform:none}
+.hari:last-child small{left:auto;right:0;transform:none}
+#tip{position:fixed;z-index:9;padding:7px 11px;border-radius:9px;background:var(--tinta);color:#fff;font-size:14px;pointer-events:none;max-width:calc(100vw - 16px)}
+details{margin-top:12px}summary{cursor:pointer;font-weight:800;padding:8px 0}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 6px;text-align:right;border-bottom:1px solid #dcc9b4}
+th:first-child,td:first-child{text-align:left}
+.judul-baris{margin-bottom:6px}
+.judul-baris .tombol{min-height:44px;padding:6px 16px}
+.pesanan{display:grid;grid-template-columns:1.3fr 1.4fr 96px 290px;align-items:center;gap:8px 20px;padding:14px 0;border-top:1px solid #dcc9b4}
+.pesanan small{display:block;font-size:14px;overflow-wrap:anywhere}
+.pesanan form{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.pesanan button{min-height:44px;padding:6px 13px;border:2px solid var(--tinta);border-radius:12px;background:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.pesanan .kecil-hijau{background:var(--hijau)}
+.cap{padding:1px 10px;border-radius:99px;font-size:14px;font-weight:900;border:2px solid var(--tinta)}
+.cap.baru{background:var(--kuning)}.cap.lunas{background:#c9f2d3}.cap.batal{background:#eee2d6}
+.halaman{display:flex;flex-wrap:wrap;gap:18px;padding-top:16px;border-top:1px solid #dcc9b4}
+.daftar-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+.daftar-menu img{width:100%;aspect-ratio:480/250;object-fit:cover;border:2px solid var(--tinta);border-radius:14px}
+.daftar-menu .tombol{margin-top:18px}
+.kolom{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}
+input[type=file]{width:100%;padding:8px 0;font-size:15px}
+@media(max-width:820px){
+  .dua{grid-template-columns:minmax(0,1fr)}
+  .angka{grid-template-columns:1fr 1fr}.angka .utama{grid-column:1/-1}
+  .pesanan{grid-template-columns:minmax(0,1fr) auto}
+  .pesanan form{grid-column:1/-1;justify-content:flex-start}
+  .pesanan>b{text-align:right}
+.pesanan>div:nth-child(2){grid-column:1/-1;grid-row:2}
+}
+@media(max-width:620px){.admin .atas{flex-direction:column;align-items:stretch;gap:4px}.admin .atas nav{flex-wrap:wrap}.admin .atas nav a,.admin .atas nav button{padding:9px 11px}}
