@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Foto;
 use App\Models\Product;
 use Illuminate\Http\Request;
 
@@ -43,9 +44,10 @@ class MenuController extends Controller
         $data['is_active'] = $request->boolean('is_active');
 
         if ($foto = $request->file('foto')) {
+            // Disimpan di database karena berkas di hosting gratis hilang saat server dimulai ulang.
             $nama = $foto->hashName();
-            $foto->move(public_path('uploads'), $nama);
-            $data['image'] = "uploads/{$nama}";
+            Foto::create(['nama' => $nama, 'mime' => $foto->getMimeType(), 'isi' => base64_encode($foto->getContent())]);
+            $data['image'] = "foto/{$nama}";
         }
 
         return $data;

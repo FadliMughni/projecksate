@@ -36,6 +36,10 @@ class TokoController extends Controller
 
         $jumlah = array_filter(array_map('intval', $data['items']));
 
+        if (array_filter(array_keys($jumlah), fn ($id) => ! is_int($id) || $id < 1)) {
+            throw ValidationException::withMessages(['items' => 'Ada menu yang sudah tidak tersedia. Silakan pilih ulang.']);
+        }
+
         // Harga selalu diambil dari database, bukan dari browser pembeli.
         $products = Product::where('is_active', true)->findMany(array_keys($jumlah));
 

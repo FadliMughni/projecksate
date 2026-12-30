@@ -33,7 +33,17 @@ Buka http://localhost:8000/admin/login.
 
 Lupa kata sandi? Jalankan `php artisan admin:buat` dengan email yang sama untuk menggantinya.
 
-## Memasang di hosting
+## Memasang gratis di Render + Neon
+
+Data pesanan disimpan di database online (Neon), karena berkas di server gratis hilang setiap kali server dimulai ulang.
+
+1. Daftar di [neon.com](https://neon.com), buat proyek dengan region Singapore, lalu salin *connection string* (diawali `postgresql://`).
+2. Buka [pemasangan di Render](https://render.com/deploy?repo=https://github.com/FadliMughni/projecksate) dan masuk dengan GitHub.
+3. Isi `DATABASE_URL` dengan alamat dari Neon, lalu `ADMIN_EMAIL` dan `ADMIN_PASSWORD` (minimal 8 karakter) untuk akun admin.
+
+Tabel, menu awal, dan akun admin dibuat otomatis. Lupa kata sandi? Ganti `ADMIN_EMAIL` dan `ADMIN_PASSWORD` di Render dengan email lain; akun admin baru dibuat saat server menyala lagi.
+
+## Memasang di hosting PHP biasa
 
 - Arahkan *document root* domain ke folder `public`, jangan ke folder utama.
 - Di `.env`: `APP_ENV=production`, `APP_DEBUG=false`, dan `APP_URL` sesuai alamat website (pakai https).

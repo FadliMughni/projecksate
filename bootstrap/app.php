@@ -12,6 +12,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Di hosting kontainer, aplikasi hanya bisa dicapai lewat proxy penyedia hosting.
+        if (env('DI_BELAKANG_PROXY')) {
+            $middleware->trustProxies(at: ['0.0.0.0/0', '::/0']);
+        }
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn () => route('admin.laporan'));
     })
