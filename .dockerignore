@@ -12,3 +12,4 @@ storage/logs/*.log
 Dockerfile
 .github
 README.md
+vercel.json

@@ -33,15 +33,15 @@ Buka http://localhost:8000/admin/login.
 
 Lupa kata sandi? Jalankan `php artisan admin:buat` dengan email yang sama untuk menggantinya.
 
-## Memasang gratis di Render + Neon
+## Memasang di Vercel + Neon
 
-Data pesanan disimpan di database online (Neon), karena berkas di server gratis hilang setiap kali server dimulai ulang.
+Data pesanan disimpan di database online (Neon), karena berkas di server Vercel tidak tersimpan permanen.
 
-1. Daftar di [neon.com](https://neon.com), buat proyek dengan region Singapore, lalu salin *connection string* (diawali `postgresql://`).
-2. Buka [pemasangan di Render](https://render.com/deploy?repo=https://github.com/FadliMughni/projecksate) dan masuk dengan GitHub.
-3. Isi `DATABASE_URL` dengan alamat dari Neon, lalu `ADMIN_EMAIL` dan `ADMIN_PASSWORD` (minimal 8 karakter) untuk akun admin.
+1. Di [neon.com](https://neon.com), salin *connection string* proyekmu (diawali `postgresql://`).
+2. Di [vercel.com/new](https://vercel.com/new), impor repo ini.
+3. Isi tiga *Environment Variables* sebelum menekan **Deploy**: `DATABASE_URL` (alamat dari Neon), `ADMIN_EMAIL`, dan `ADMIN_PASSWORD` (minimal 8 karakter).
 
-Tabel, menu awal, dan akun admin dibuat otomatis. Lupa kata sandi? Ganti `ADMIN_EMAIL` dan `ADMIN_PASSWORD` di Render dengan email lain; akun admin baru dibuat saat server menyala lagi.
+Tabel, menu awal, dan akun admin dibuat otomatis. Lupa kata sandi? Ganti `ADMIN_EMAIL` dan `ADMIN_PASSWORD` di Vercel dengan email lain, lalu *redeploy*.
 
 ## Memasang di hosting PHP biasa
 
