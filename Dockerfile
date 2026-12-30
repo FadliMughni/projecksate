@@ -1,4 +1,4 @@
-# Dipakai hosting (Render atau Vercel) untuk menjalankan website.
+# Dipakai hosting untuk menjalankan website.
 FROM serversideup/php:8.4-frankenphp
 
 WORKDIR /var/www/html
