@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+vendor
+node_modules
+tests
+database/*.sqlite*
+public/uploads/*
+storage/logs/*.log
+*.bat
+.dockerignore
+Dockerfile
+.github
+README.md

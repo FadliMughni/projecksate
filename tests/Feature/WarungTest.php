@@ -102,9 +102,9 @@ class WarungTest extends TestCase
     {
         $this->actingAs(User::factory()->create());
         $this->post('/admin/menu', ['name' => 'Es Teh', 'price' => 4000, 'is_active' => 1, 'foto' => UploadedFile::fake()->image('teh.png')])->assertSessionHasNoErrors();
-        $file = public_path(Product::where('name', 'Es Teh')->sole()->image);
-        $this->assertFileExists($file);
-        unlink($file);
+        $res = $this->get('/'.Product::where('name', 'Es Teh')->sole()->image)->assertOk()->assertHeader('Content-Type', 'image/png');
+        $this->assertNotFalse(imagecreatefromstring($res->getContent()));
+        $this->get('/foto/tidak-ada.png')->assertNotFound();
     }
 
     public function test_unduhan_aman_dibuka_di_excel(): void
@@ -126,6 +126,25 @@ class WarungTest extends TestCase
         $this->put('/admin/pengaturan/sandi', ['sandi_lama' => 'sandi-lama-1', 'sandi_baru' => 'sandi-baru-1', 'sandi_baru_confirmation' => 'sandi-baru-1'])->assertSessionHasNoErrors();
         $this->get('/admin/pengaturan')->assertOk()->assertSee('0812-3456-7890');
         $this->get('/admin/menu')->assertOk();
+    }
+
+    public function test_alamat_dan_menu_ngawur_tidak_membuat_error(): void
+    {
+        $this->get('/pesanan/ngawur')->assertNotFound();
+        $this->pesan(['items' => ['abc' => 1]])->assertSessionHasErrors('items');
+        $this->pesan(['items' => ['99999999999999999999' => 1]])->assertSessionHasErrors('items');
+    }
+
+    public function test_siapkan_hosting_aman_diulang(): void
+    {
+        config(['warung.admin' => ['email' => 'Pak@Contoh.test', 'sandi' => 'sandi-uji-1']]);
+        $this->artisan('warung:siapkan')->assertSuccessful();
+        $admin = User::sole();
+        $this->assertSame('pak@contoh.test', $admin->email);
+        $admin->update(['password' => 'sudah-diganti']);
+        $this->artisan('warung:siapkan')->assertSuccessful();
+        $this->assertTrue(\Hash::check('sudah-diganti', User::sole()->password));
+        $this->assertSame(2, Product::count());
     }
 
     public function test_perintah_buat_admin(): void
